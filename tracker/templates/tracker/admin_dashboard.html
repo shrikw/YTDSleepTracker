@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard — Yawn to Dawn{% endblock %}
+
+{% block date_selector %}
+<span style="font-weight:600; font-size:0.9rem;">Admin Dashboard</span>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:920px;">
+
+    <!-- Client / Child selector -->
+    <div class="admin-selectors">
+        <form method="get" action="" class="admin-selector-form">
+            <div class="admin-selector-row">
+                <div class="admin-selector-group">
+                    <label for="client_id">Client</label>
+                    <select name="client_id" id="client_id" onchange="this.form.submit()">
+                        <option value="">— Select a client —</option>
+                        {% for client in clients %}
+                        <option value="{{ client.pk }}"
+                                {% if selected_client and selected_client.pk == client.pk %}selected{% endif %}>
+                            {{ client.get_full_name|default:client.username }} ({{ client.email }}) — #{{ client.pk }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {% if selected_client and client_children %}
+                <div class="admin-selector-group">
+                    <label for="child_id">Child</label>
+                    <select name="child_id" id="child_id" onchange="this.form.submit()">
+                        {% for child in client_children %}
+                        <option value="{{ child.pk }}"
+                                {% if selected_child and selected_child.pk == child.pk %}selected{% endif %}>
+                            {{ child.name|default:"Unnamed" }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+
+                <!-- preserve date + calendar month when switching client/child -->
+                <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+            </div>
+        </form>
+    </div>
+
+    {% if not selected_client %}
+    <!-- No client selected yet -->
+    <div class="empty-state">
+        <p>Select a client above to view their child's logs.</p>
+    </div>
+
+    {% elif not selected_child %}
+    <div class="empty-state">
+        <p>This client has no children. Nothing to show.</p>
+    </div>
+
+    {% else %}
+    <!-- Calendar + Timeline layout -->
+    <div class="page-with-calendar" style="max-width:100%; padding:0; margin-top:16px;">
+
+        <!-- Calendar sidebar -->
+        <div class="sidebar">
+            {% include "tracker/_admin_calendar.html" %}
+        </div>
+
+        <!-- Main content: timeline -->
+        <div class="main-content">
+            <h2 class="mb-16" style="color: var(--color-accent);">
+                {{ selected_child.name|default:"Unnamed" }}'s Logs — {{ selected_date|date:"D, M d, Y" }}
+            </h2>
+            <p style="color:var(--color-text-light); margin-bottom:16px; font-size:0.9rem;">
+                Client: <strong>{{ selected_client.get_full_name|default:selected_client.username }}</strong>
+                ({{ selected_client.email }}) &middot; ID #{{ selected_client.pk }}
+            </p>
+
+            {% if timeline %}
+            <div class="timeline">
+                {% for item in timeline %}
+                <div class="timeline-card">
+                    <div class="card-type">{{ item.entry_type }}</div>
+                    <div class="card-summary">{{ item.summary }}</div>
+                    <div class="card-time">{{ item.details }}</div>
+                    {% if item.notes %}
+                    <div class="card-notes">{{ item.notes }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No entries for {{ selected_date|date:"M d, Y" }}.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

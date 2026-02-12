@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{% if editing %}Edit Nap{% else %}Log Nap{% endif %} — Yawn to Dawn{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+    <h2>{% if editing %}Edit Nap{% else %}Log Nap{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="id_put_in_bed_at">Put in Bed</label>
+            {{ form.put_in_bed_at }}
+            {{ form.put_in_bed_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_fell_asleep_at">Fell Asleep (optional)</label>
+            {{ form.fell_asleep_at }}
+            {{ form.fell_asleep_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_woke_at">Woke Up (optional)</label>
+            {{ form.woke_at }}
+            {{ form.woke_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_out_of_bed_at">Out of Bed (optional)</label>
+            {{ form.out_of_bed_at }}
+            {{ form.out_of_bed_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_notes">Notes</label>
+            {{ form.notes }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+            {% if editing %}Save Changes{% else %}Log Nap{% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'tracker:dashboard' %}" class="btn btn-secondary btn-block mt-16">Cancel</a>
+</div>
+{% endblock %}

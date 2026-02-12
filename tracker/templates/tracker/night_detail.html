@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Night Detail — Yawn to Dawn{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 style="color: var(--color-accent); margin-bottom:16px;">Night Sleep Detail</h2>
+
+    <div class="timeline-card">
+        <div class="card-type">Night</div>
+        <div class="card-summary">
+            In bed {{ night.put_in_bed_at|date:"H:i" }}
+            {% if night.fell_asleep_at %} &middot; Asleep {{ night.fell_asleep_at|date:"H:i" }}{% endif %}
+            {% if night.final_wake_at %} &middot; Wake {{ night.final_wake_at|date:"H:i" }}{% endif %}
+            {% if night.out_of_bed_at %} &middot; Out {{ night.out_of_bed_at|date:"H:i" }}{% endif %}
+        </div>
+        {% if night.notes %}
+        <div class="card-notes">{{ night.notes }}</div>
+        {% endif %}
+        <div class="card-actions">
+            <a href="{% url 'tracker:edit_entry' 'night' night.pk %}">Edit Night</a>
+            <a href="{% url 'tracker:delete_entry' 'night' night.pk %}">Delete Night</a>
+        </div>
+    </div>
+
+    <h3 class="mt-16 mb-16" style="color: var(--color-accent);">Wakings</h3>
+
+    {% if wakings %}
+    <div class="waking-list">
+        {% for w in wakings %}
+        <div class="waking-item timeline-card" style="margin-bottom:8px;">
+            <div class="card-type">Waking</div>
+            <div class="card-summary">
+                Awake {{ w.awake_at|date:"H:i" }}
+                {% if w.back_asleep_at %} &rarr; Asleep {{ w.back_asleep_at|date:"H:i" }}{% endif %}
+            </div>
+            {% if w.notes %}
+            <div class="card-notes">{{ w.notes }}</div>
+            {% endif %}
+            <div class="card-actions">
+                <a href="{% url 'tracker:edit_entry' 'waking' w.pk %}">Edit</a>
+                <a href="{% url 'tracker:delete_entry' 'waking' w.pk %}">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--color-text-light);">No wakings logged yet.</p>
+    {% endif %}
+
+    <a href="{% url 'tracker:add_waking' night.pk %}" class="btn btn-primary btn-block mt-16">
+        Add Waking
+    </a>
+
+    <a href="{% url 'tracker:dashboard' %}" class="btn btn-secondary btn-block mt-8">
+        Back to Dashboard
+    </a>
+</div>
+{% endblock %}

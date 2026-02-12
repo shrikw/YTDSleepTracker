@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block nav %}{% endblock %}
+
+{% block title %}Signed Out — Yawn to Dawn{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <img src="{% static 'img/logo.png' %}" alt="Yawn to Dawn">
+    <h1>You've been signed out</h1>
+    <p>See you next time!</p>
+    <a href="{% url 'account_login' %}" class="btn btn-primary">Sign in again</a>
+</div>
+{% endblock %}

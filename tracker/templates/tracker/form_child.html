@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{% if editing %}Edit Child{% else %}Add Child{% endif %} — Yawn to Dawn{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+    <h2>{% if editing %}Edit Child{% else %}Add Child{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="id_name">Name</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_date_of_birth">Date of Birth (optional)</label>
+            {{ form.date_of_birth }}
+            {{ form.date_of_birth.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+            {% if editing %}Save Changes{% else %}Add Child{% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'tracker:children' %}" class="btn btn-secondary btn-block mt-16">Cancel</a>
+</div>
+{% endblock %}

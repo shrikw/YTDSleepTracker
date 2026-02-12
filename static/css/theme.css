@@ -1,0 +1,622 @@
+/* ── Yawn to Dawn — Theme Tokens ──────────────────────────────────────
+   Matches docs/04_frontend_mobile_ux.md and docs/00_project_overview.md
+   ─────────────────────────────────────────────────────────────────── */
+
+:root {
+    --color-bg: #f6f6f6;
+    --color-card: #e9d0ce;
+    --color-accent: #cc787d;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-white: #ffffff;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --nav-height: 56px;
+}
+
+/* ── Reset / base ──────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;           /* min 16px per docs/04 */
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Sticky top nav ────────────────────────────────────────────────── */
+
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-height);
+    padding: 0 16px;
+    background: var(--color-white);
+    box-shadow: var(--shadow);
+}
+
+.top-nav .logo img {
+    height: 36px;
+    width: auto;
+}
+
+.top-nav .date-selector {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.top-nav .date-selector input[type="date"] {
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.top-nav .account-menu a {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+    font-weight: 500;
+}
+
+/* ── Container ─────────────────────────────────────────────────────── */
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* ── Page layout with calendar sidebar ─────────────────────────────── */
+
+.page-with-calendar {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+    gap: 24px;
+}
+
+.page-with-calendar .sidebar {
+    flex-shrink: 0;
+    width: 260px;
+}
+
+.page-with-calendar .main-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 480px;
+}
+
+@media (max-width: 700px) {
+    .page-with-calendar {
+        flex-direction: column;
+    }
+    .page-with-calendar .sidebar {
+        width: 100%;
+    }
+}
+
+/* ── Calendar widget ───────────────────────────────────────────────── */
+
+.calendar-widget {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+    position: sticky;
+    top: calc(var(--nav-height) + 16px);
+}
+
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.cal-header .cal-nav {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.cal-header .cal-nav:hover {
+    background: var(--color-card);
+    text-decoration: none;
+}
+
+.cal-header .cal-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.cal-grid {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.cal-grid th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    padding: 4px 0;
+    text-transform: uppercase;
+}
+
+.cal-grid td {
+    padding: 2px;
+}
+
+.cal-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.cal-day:hover {
+    background: var(--color-card);
+    text-decoration: none;
+}
+
+.cal-day.cal-has-logs {
+    font-weight: 700;
+    color: var(--color-accent);
+    position: relative;
+}
+
+.cal-day.cal-has-logs::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+.cal-day.cal-today {
+    border: 2px solid var(--color-accent);
+}
+
+.cal-day.cal-selected {
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+/* Selected overrides has-logs styling */
+.cal-day.cal-selected.cal-has-logs {
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+
+.cal-day.cal-selected.cal-has-logs::after {
+    background: var(--color-white);
+}
+
+/* ── Quick-add buttons ─────────────────────────────────────────────── */
+
+.quick-add {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.quick-add a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.quick-add a:hover {
+    opacity: 0.9;
+    text-decoration: none;
+}
+
+/* ── Timeline cards ────────────────────────────────────────────────── */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timeline-card {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+}
+
+.timeline-card .card-type {
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-card .card-summary {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.timeline-card .card-time {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.timeline-card .card-notes {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+.timeline-card .card-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+}
+
+.timeline-card .card-actions a {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────── */
+
+.form-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.form-wrap h2 {
+    margin-bottom: 16px;
+    color: var(--color-accent);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    background: var(--color-white);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-group .help-text {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-top: 4px;
+}
+
+.form-group .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+    color: #d32f2f;
+    font-size: 0.9rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background: #ddd;
+    color: var(--color-text);
+}
+
+.btn-danger {
+    background: #d32f2f;
+    color: var(--color-white);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ── Unit toggle (ml/oz) ───────────────────────────────────────────── */
+
+.unit-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.unit-toggle button {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.unit-toggle button.active {
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+
+/* ── Auth pages ────────────────────────────────────────────────────── */
+
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 24px;
+    text-align: center;
+}
+
+.auth-page img {
+    width: 120px;
+    margin-bottom: 24px;
+}
+
+.auth-page h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.auth-page p {
+    color: var(--color-text-light);
+    margin-bottom: 24px;
+}
+
+.btn-google {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    background: var(--color-white);
+    color: var(--color-text);
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+}
+
+.btn-google:hover {
+    background: #f9f9f9;
+    text-decoration: none;
+}
+
+/* ── Messages ──────────────────────────────────────────────────────── */
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 16px;
+    max-width: 480px;
+}
+
+.messages li {
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.messages .success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.messages .error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.messages .info {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────── */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--color-text-light);
+}
+
+.empty-state p {
+    margin-bottom: 16px;
+}
+
+/* ── Waking list on night detail ───────────────────────────────────── */
+
+.waking-list {
+    margin-top: 8px;
+    padding-left: 16px;
+    border-left: 3px solid var(--color-accent);
+}
+
+.waking-list .waking-item {
+    padding: 6px 0;
+    font-size: 0.9rem;
+}
+
+/* ── Children management ───────────────────────────────────────────── */
+
+.child-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.child-card {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ── Responsive / utility ──────────────────────────────────────────── */
+
+@media (min-width: 600px) {
+    .quick-add {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ── Admin dashboard selectors ─────────────────────────────────────── */
+
+.admin-selectors {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 8px;
+}
+
+.admin-selector-form .admin-selector-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.admin-selector-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.admin-selector-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    color: var(--color-text);
+}
+
+.admin-selector-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    background: var(--color-white);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* ── Utility classes ───────────────────────────────────────────────── */
+
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.text-center { text-align: center; }
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

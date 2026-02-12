@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ selected_date|date:"M d, Y" }} — Yawn to Dawn{% endblock %}
+
+{% block date_selector %}
+<form method="get" action="" style="display:inline;">
+    <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}"
+           onchange="window.location='/log/' + this.value + '/'">
+</form>
+{% endblock %}
+
+{% block content %}
+{% if not child %}
+<div class="container">
+    <div class="empty-state">
+        <p>No child profile found. <a href="{% url 'tracker:add_child' %}">Add one</a>.</p>
+    </div>
+</div>
+{% else %}
+<div class="page-with-calendar">
+
+    <!-- Calendar sidebar -->
+    <div class="sidebar">
+        {% include "tracker/_calendar.html" %}
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <div class="flex-between mb-16">
+            <h2 style="color: var(--color-accent);">
+                {{ child.name|default:"My Child" }} — {{ selected_date|date:"D, M d" }}
+            </h2>
+            <a href="{% url 'tracker:dashboard' %}" class="btn btn-secondary" style="padding:8px 16px;">Go to Today</a>
+        </div>
+
+        <!-- Quick Add Buttons -->
+        <div class="quick-add">
+            <a href="{% url 'tracker:add_bottle' %}">Bottle</a>
+            <a href="{% url 'tracker:add_breast' %}">Breast</a>
+            <a href="{% url 'tracker:add_nap' %}">Nap</a>
+            <a href="{% url 'tracker:add_night' %}">Night</a>
+        </div>
+
+        {% if timeline %}
+        <div class="timeline">
+            {% for item in timeline %}
+            <div class="timeline-card">
+                <div class="card-type">{{ item.entry_type }}</div>
+                <div class="card-summary">{{ item.summary }}</div>
+                <div class="card-time">{{ item.details }}</div>
+                {% if item.notes %}
+                <div class="card-notes">{{ item.notes }}</div>
+                {% endif %}
+                <div class="card-actions">
+                    <a href="{% url 'tracker:edit_entry' item.edit_type item.entry_id %}">Edit</a>
+                    <a href="{% url 'tracker:delete_entry' item.edit_type item.entry_id %}">Delete</a>
+                    {% if item.entry_type == "night" %}
+                    <a href="{% url 'tracker:night_detail' item.entry_id %}">Wakings</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No entries for {{ selected_date|date:"M d, Y" }}.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endif %}
+{% endblock %}

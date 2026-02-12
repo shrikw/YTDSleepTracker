@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{% if editing %}Edit Breastfeed{% else %}Log Breastfeed{% endif %} — Yawn to Dawn{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+    <h2>{% if editing %}Edit Breastfeed{% else %}Log Breastfeed{% endif %}</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="id_started_at">Start Time</label>
+            {{ form.started_at }}
+            {{ form.started_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_duration_minutes">Duration (minutes)</label>
+            {{ form.duration_minutes }}
+            {{ form.duration_minutes.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_notes">Notes</label>
+            {{ form.notes }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+            {% if editing %}Save Changes{% else %}Log Breastfeed{% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'tracker:dashboard' %}" class="btn btn-secondary btn-block mt-16">Cancel</a>
+</div>
+{% endblock %}

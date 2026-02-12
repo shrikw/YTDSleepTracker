@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Add Waking — Yawn to Dawn{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+    <h2>Add Night Waking</h2>
+    {% if night %}
+    <p style="color:var(--color-text-light); margin-bottom:16px;">
+        Night started at {{ night.put_in_bed_at|date:"H:i" }}
+    </p>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="id_awake_at">Awake At</label>
+            {{ form.awake_at }}
+            {{ form.awake_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_back_asleep_at">Back Asleep (optional)</label>
+            {{ form.back_asleep_at }}
+            {{ form.back_asleep_at.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_notes">Notes</label>
+            {{ form.notes }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Log Waking</button>
+    </form>
+
+    {% if night %}
+    <a href="{% url 'tracker:night_detail' night.pk %}" class="btn btn-secondary btn-block mt-16">Back to Night</a>
+    {% else %}
+    <a href="{% url 'tracker:dashboard' %}" class="btn btn-secondary btn-block mt-16">Cancel</a>
+    {% endif %}
+</div>
+{% endblock %}
